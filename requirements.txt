@@ -1,0 +1,8 @@
+PyYAML>=6.0
+luma.oled>=3.13.0
+luma.core>=2.4.2
+RPi.GPIO>=0.7.1
+bleak>=0.22.3; python_version >= "3.8"
+bleak>=0.20.2,<0.21; python_version < "3.8"
+scapy>=2.6.0
+spidev>=3.6

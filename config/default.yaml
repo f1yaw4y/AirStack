@@ -1,0 +1,98 @@
+app:
+  tick_hz: 20
+  data_dir: /var/lib/airstack
+  state_file: state.json
+  mode_file: mode.json
+  report_retention: 100
+
+plugins:
+  enabled: true
+  search_paths:
+    - /etc/airstack/plugins
+
+ui:
+  title: AIRSTACK
+  lines: 6
+  show_ip: false
+  show_hints: false
+
+wireless:
+  interface: wlan1
+  auto_monitor: true
+  allow_monitor_on_default_route: false
+
+hardware:
+  buzzer_gpio: 18
+  oled:
+    bus: spi
+    type: sh1106
+    i2c_port: 1
+    i2c_address: 0x3C
+    spi_port: 0
+    spi_device: 0
+    spi_dc: 24
+    spi_rst: 25
+    width: 128
+    height: 64
+    rotate: 0
+  controls:
+    joystick_up: 6
+    joystick_down: 19
+    joystick_left: 5
+    joystick_right: 26
+    joystick_press: 13
+    key1_select: 21
+    key2_home: 20
+    key3_back: 16
+    active_low: true
+    invert_y_axis: true
+    debounce_ms: 70
+    repeat_delay_ms: 120
+
+modes:
+  default: home
+  tracker:
+    scan_interval_s: 5
+    watch_oui:
+      - "00:11:22"
+    watch_names:
+      - "camera"
+      - "sensor"
+    watch_macs: []
+  proxtrack:
+    scan_interval_s: 3
+    rssi_close: -55
+    rssi_far: -85
+  flocksquawk:
+    scan_interval_s: 5
+    name_patterns:
+      - "flock"
+      - "penguin"
+      - "pigvision"
+      - "raven"
+    oui_prefixes:
+      - "F4:CE:36"
+      - "B4:52:7D"
+    manufacturer_ids:
+      - "09c8"
+  dronewatch:
+    capture_interface: wlan1
+    parser: tshark
+    poll_duration_s: 2
+    stale_after_s: 20
+    enable_stub_when_unavailable: true
+  remote_id_spoofer:
+    interface: wlan1
+    interval_s: 0.15
+    ssid: RID-SIM
+    uas_id: SIM-0001
+    operator_id: OP-001
+    lat: 37.421999
+    lon: -122.084057
+    altitude_m: 42.0
+    speed_m_s: 6.5
+    heading_deg: 90.0
+  pwnagotchi:
+    launch_command: "pwnagotchi --config /etc/pwnagotchi/default.toml --user-config /etc/pwnagotchi/config.toml"
+    workdir: /opt/pwnagotchi-noai
+    stop_timeout_s: 8
